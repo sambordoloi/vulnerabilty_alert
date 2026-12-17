@@ -1,0 +1,26 @@
+
+services:
+  vulnerability-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: vulnerability-monitor
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    volumes:
+      - vulnerability-data:/app/data
+
+    init: true
+
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  vulnerability-data:
+    driver: local
+
